@@ -78,11 +78,9 @@ class TestRuleQualityFunctions(unittest.TestCase):
         confidence = 0.8
         support = 0.5
         rhs_support = 0.625
-        input_length = 100
-        # interestingness = 0.8 * (0.5 / 0.625) * (1 - 0.5/100)
-        #                 = 0.8 * 0.8 * 0.995 = 0.6368
-        interest = calculate_interestingness(confidence, support, rhs_support, input_length)
-        self.assertAlmostEqual(interest, 0.6368, places=3)
+        # interestingness = 0.8 * (0.5 / 0.625) * (1 - 0.5) = 0.32
+        interest = calculate_interestingness(confidence, support, rhs_support)
+        self.assertAlmostEqual(interest, 0.32, places=3)
 
     def test_calculate_yulesq(self):
         """Test Yule's Q calculation"""

@@ -16,17 +16,15 @@ DEFAULT_RULE_METRICS = ['support', 'confidence', 'zhangs_metric']
 
 # Some well-known rule quality functions
 
-def calculate_interestingness(confidence, support, rhs_support, input_length):
+def calculate_interestingness(confidence, support, rhs_support):
     """
     calculate interestingness rule quality criterion for a single rule
     :param confidence:
     :param support:
     :param rhs_support: consequent support
-    :param input_length: number of transactions
     :return:
     """
-    # formula taken from NiaPy 'rule.py'
-    return confidence * (support / rhs_support) * (1 - (support / input_length))
+    return confidence * (support / rhs_support) * (1 - support)
 
 
 def calculate_yulesq(full_count, not_ant_not_con, con_not_ant, ant_not_con):
@@ -152,7 +150,7 @@ def _calculate_rule_quality_from_indices(antecedent_indices, consequent_index, t
 
     if 'interestingness' in quality_metrics:
         result['interestingness'] = float(round(
-            calculate_interestingness(rule_confidence, rule_support, support_head, num_transactions), 3))
+            calculate_interestingness(rule_confidence, rule_support, support_head), 3))
 
     if 'leverage' in quality_metrics:
         result['leverage'] = float(round(
